@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Telegram Clone - Tez va xavfsiz xabar almashish platformasi">
+    <title>Telegram Clone - Xabar Almashish</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+    <!-- Splash Screen -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo">
+                <i class="fab fa-telegram"></i>
+            </div>
+            <h1 class="splash-title">Telegram</h1>
+            <div class="splash-loader">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Screen (Telegram Desktop style) -->
+    <div id="welcome-screen" class="welcome-screen" style="display: none;">
+        <!-- Clouds background -->
+        <div class="welcome-sky">
+            <div class="cloud-left"></div>
+            <div class="cloud-right"></div>
+
+            <!-- Floating icons -->
+            <div class="floating-icon fi-1"><i class="fas fa-music"></i></div>
+            <div class="floating-icon fi-2"><i class="fas fa-file-alt"></i></div>
+            <div class="floating-icon fi-3"><i class="fas fa-gamepad"></i></div>
+            <div class="floating-icon fi-4"><i class="fas fa-lock"></i></div>
+            <div class="floating-icon fi-5"><i class="fas fa-image"></i></div>
+            <div class="floating-icon fi-6"><i class="fas fa-video"></i></div>
+
+            <!-- Paper plane -->
+            <div class="welcome-plane">
+                <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lines behind plane -->
+                    <path d="M 30 70 L 10 90" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round" />
+                    <path d="M 40 80 L 25 95" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round" />
+                    <!-- Main plane body -->
+                    <path d="M25 52L80 25L65 75L50 58L65 40L40 55L25 52Z" fill="rgba(255,255,255,0.95)" />
+                    <!-- Shadow/fold -->
+                    <path d="M50 58L65 75L65 40L50 58Z" fill="rgba(200,215,235,0.7)" />
+                    <!-- Bottom fold -->
+                    <path d="M40 55L50 58L45 70L40 55Z" fill="rgba(180,200,225,0.5)" />
+                </svg>
+            </div>
+        </div>
+        <!-- Bottom section -->
+        <div class="welcome-bottom">
+            <div class="welcome-content">
+                <h1 class="welcome-title">Telegram Desktop</h1>
+                <p class="welcome-desc">Добро пожаловать в Telegram для ПК.<br>Быстрый и безопасный официальный клиент.
+                </p>
+                <button id="start-messaging-btn" class="welcome-start-btn">
+                    Начать общение
+                </button>
+                <a href="#" class="welcome-lang-link" id="lang-toggle">Continue in English</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Login Screen -->
+    <div id="qr-login-screen" class="qr-login-screen" style="display: none;">
+        <div class="qr-header">
+            <button id="qr-back-btn" class="icon-btn qr-back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="qr-header-spacer"></div>
+            <button id="qr-settings-btn" class="qr-settings-link">SOZLAMALAR</button>
+        </div>
+        <div class="qr-content">
+            <!-- QR Code -->
+            <div class="qr-code-wrapper">
+                <div class="qr-code-box">
+                    <svg viewBox="0 0 290 290" width="240" height="240" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="290" height="290" fill="white" rx="14" />
+                        <!-- Corner markers with rounded outer, white inner, solid center -->
+                        <!-- Top-left -->
+                        <rect x="12" y="12" width="56" height="56" rx="8" fill="#000" />
+                        <rect x="18" y="18" width="44" height="44" rx="4" fill="#fff" />
+                        <rect x="26" y="26" width="28" height="28" rx="4" fill="#000" />
+                        <!-- Top-right -->
+                        <rect x="222" y="12" width="56" height="56" rx="8" fill="#000" />
+                        <rect x="228" y="18" width="44" height="44" rx="4" fill="#fff" />
+                        <rect x="236" y="26" width="28" height="28" rx="4" fill="#000" />
+                        <!-- Bottom-left -->
+                        <rect x="12" y="222" width="56" height="56" rx="8" fill="#000" />
+                        <rect x="18" y="228" width="44" height="44" rx="4" fill="#fff" />
+                        <rect x="26" y="236" width="28" height="28" rx="4" fill="#000" />
+                        <!-- Timing patterns (horizontal) -->
+                        <rect x="76" y="40" width="5" height="5" fill="#000" />
+                        <rect x="86" y="40" width="5" height="5" fill="#000" />
+                        <rect x="96" y="40" width="5" height="5" fill="#000" />
+                        <rect x="106" y="40" width="5" height="5" fill="#000" />
+                        <rect x="116" y="40" width="5" height="5" fill="#000" />
+                        <rect x="126" y="40" width="5" height="5" fill="#000" />
+                        <rect x="136" y="40" width="5" height="5" fill="#000" />
+                        <rect x="146" y="40" width="5" height="5" fill="#000" />
+                        <rect x="156" y="40" width="5" height="5" fill="#000" />
+                        <rect x="166" y="40" width="5" height="5" fill="#000" />
+                        <rect x="176" y="40" width="5" height="5" fill="#000" />
+                        <rect x="186" y="40" width="5" height="5" fill="#000" />
+                        <rect x="196" y="40" width="5" height="5" fill="#000" />
+                        <rect x="206" y="40" width="5" height="5" fill="#000" />
+                        <!-- Dense data modules - Row by row fills -->
+                        <!-- Row 1 area -->
+                        <rect x="76" y="14" width="5" height="5" fill="#000" />
+                        <rect x="86" y="14" width="5" height="5" fill="#000" />
+                        <rect x="96" y="14" width="10" height="5" fill="#000" />
+                        <rect x="116" y="14" width="5" height="5" fill="#000" />
+                        <rect x="131" y="14" width="5" height="5" fill="#000" />
+                        <rect x="146" y="14" width="10" height="5" fill="#000" />
+                        <rect x="166" y="14" width="5" height="5" fill="#000" />
+                        <rect x="181" y="14" width="5" height="5" fill="#000" />
+                        <rect x="196" y="14" width="10" height="5" fill="#000" />
+                        <rect x="76" y="22" width="10" height="5" fill="#000" />
+                        <rect x="96" y="22" width="5" height="5" fill="#000" />
+                        <rect x="111" y="22" width="10" height="5" fill="#000" />
+                        <rect x="131" y="22" width="10" height="5" fill="#000" />
+                        <rect x="151" y="22" width="5" height="5" fill="#000" />
+                        <rect x="166" y="22" width="10" height="5" fill="#000" />
+                        <rect x="186" y="22" width="5" height="5" fill="#000" />
+                        <rect x="201" y="22" width="10" height="5" fill="#000" />
+                        <rect x="81" y="30" width="5" height="5" fill="#000" />
+                        <rect x="96" y="30" width="10" height="5" fill="#000" />
+                        <rect x="116" y="30" width="15" height="5" fill="#000" />
+                        <rect x="141" y="30" width="5" height="5" fill="#000" />
+                        <rect x="156" y="30" width="10" height="5" fill="#000" />
+                        <rect x="176" y="30" width="5" height="5" fill="#000" />
+                        <rect x="191" y="30" width="10" height="5" fill="#000" />
+                        <rect x="211" y="30" width="5" height="5" fill="#000" />
+                        <rect x="76" y="48" width="5" height="5" fill="#000" />
+                        <rect x="91" y="48" width="10" height="5" fill="#000" />
+                        <rect x="111" y="48" width="5" height="5" fill="#000" />
+                        <rect x="126" y="48" width="10" height="5" fill="#000" />
+                        <rect x="146" y="48" width="5" height="5" fill="#000" />
+                        <rect x="161" y="48" width="10" height="5" fill="#000" />
+                        <rect x="181" y="48" width="5" height="5" fill="#000" />
+                        <rect x="196" y="48" width="15" height="5" fill="#000" />
+                        <rect x="76" y="56" width="10" height="5" fill="#000" />
+                        <rect x="96" y="56" width="5" height="5" fill="#000" />
+                        <rect x="111" y="56" width="15" height="5" fill="#000" />
+                        <rect x="136" y="56" width="10" height="5" fill="#000" />
+                        <rect x="156" y="56" width="5" height="5" fill="#000" />
+                        <rect x="171" y="56" width="10" height="5" fill="#000" />
+                        <rect x="191" y="56" width="5" height="5" fill="#000" />
+                        <rect x="206" y="56" width="10" height="5" fill="#000" />
+                        <!-- Timing col vertical -->
+                        <rect x="40" y="76" width="5" height="5" fill="#000" />
+                        <rect x="40" y="86" width="5" height="5" fill="#000" />
+                        <rect x="40" y="96" width="5" height="5" fill="#000" />
+                        <rect x="40" y="106" width="5" height="5" fill="#000" />
+                        <rect x="40" y="116" width="5" height="5" fill="#000" />
+                        <rect x="40" y="126" width="5" height="5" fill="#000" />
+                        <rect x="40" y="136" width="5" height="5" fill="#000" />
+                        <rect x="40" y="146" width="5" height="5" fill="#000" />
+                        <rect x="40" y="156" width="5" height="5" fill="#000" />
+                        <rect x="40" y="166" width="5" height="5" fill="#000" />
+                        <rect x="40" y="176" width="5" height="5" fill="#000" />
+                        <rect x="40" y="186" width="5" height="5" fill="#000" />
+                        <rect x="40" y="196" width="5" height="5" fill="#000" />
+                        <rect x="40" y="206" width="5" height="5" fill="#000" />
+                        <!-- Dense data rows middle area -->
+                        <rect x="12" y="76" width="10" height="5" fill="#000" />
+                        <rect x="27" y="76" width="5" height="5" fill="#000" />
+                        <rect x="50" y="76" width="10" height="5" fill="#000" />
+                        <rect x="70" y="76" width="5" height="5" fill="#000" />
+                        <rect x="85" y="76" width="15" height="5" fill="#000" />
+                        <rect x="110" y="76" width="5" height="5" fill="#000" />
+                        <rect x="165" y="76" width="10" height="5" fill="#000" />
+                        <rect x="185" y="76" width="5" height="5" fill="#000" />
+                        <rect x="200" y="76" width="15" height="5" fill="#000" />
+                        <rect x="225" y="76" width="10" height="5" fill="#000" />
+                        <rect x="245" y="76" width="5" height="5" fill="#000" />
+                        <rect x="260" y="76" width="10" height="5" fill="#000" />
+                        <rect x="14" y="84" width="5" height="5" fill="#000" />
+                        <rect x="30" y="84" width="10" height="5" fill="#000" />
+                        <rect x="50" y="84" width="5" height="5" fill="#000" />
+                        <rect x="65" y="84" width="10" height="5" fill="#000" />
+                        <rect x="110" y="84" width="15" height="5" fill="#000" />
+                        <rect x="170" y="84" width="5" height="5" fill="#000" />
+                        <rect x="185" y="84" width="10" height="5" fill="#000" />
+                        <rect x="205" y="84" width="5" height="5" fill="#000" />
+                        <rect x="225" y="84" width="5" height="5" fill="#000" />
+                        <rect x="240" y="84" width="15" height="5" fill="#000" />
+                        <rect x="265" y="84" width="10" height="5" fill="#000" />
+                        <rect x="12" y="92" width="15" height="5" fill="#000" />
+                        <rect x="35" y="92" width="5" height="5" fill="#000" />
+                        <rect x="50" y="92" width="10" height="5" fill="#000" />
+                        <rect x="70" y="92" width="15" height="5" fill="#000" />
+                        <rect x="165" y="92" width="15" height="5" fill="#000" />
+                        <rect x="190" y="92" width="5" height="5" fill="#000" />
+                        <rect x="210" y="92" width="10" height="5" fill="#000" />
+                        <rect x="230" y="92" width="10" height="5" fill="#000" />
+                        <rect x="250" y="92" width="5" height="5" fill="#000" />
+                        <rect x="265" y="92" width="5" height="5" fill="#000" />
+                        <rect x="14" y="100" width="10" height="5" fill="#000" />
+                        <rect x="32" y="100" width="5" height="5" fill="#000" />
+                        <rect x="48" y="100" width="10" height="5" fill="#000" />
+                        <rect x="68" y="100" width="5" height="5" fill="#000" />
+                        <rect x="170" y="100" width="10" height="5" fill="#000" />
+                        <rect x="190" y="100" width="15" height="5" fill="#000" />
+                        <rect x="215" y="100" width="5" height="5" fill="#000" />
+                        <rect x="235" y="100" width="10" height="5" fill="#000" />
+                        <rect x="255" y="100" width="10" height="5" fill="#000" />
+                        <rect x="12" y="108" width="5" height="5" fill="#000" />
+                        <rect x="27" y="108" width="10" height="5" fill="#000" />
+                        <rect x="50" y="108" width="5" height="5" fill="#000" />
+                        <rect x="65" y="108" width="15" height="5" fill="#000" />
+                        <rect x="165" y="108" width="5" height="5" fill="#000" />
+                        <rect x="180" y="108" width="10" height="5" fill="#000" />
+                        <rect x="200" y="108" width="5" height="5" fill="#000" />
+                        <rect x="220" y="108" width="15" height="5" fill="#000" />
+                        <rect x="245" y="108" width="5" height="5" fill="#000" />
+                        <rect x="260" y="108" width="15" height="5" fill="#000" />
+                        <rect x="14" y="116" width="10" height="5" fill="#000" />
+                        <rect x="35" y="116" width="5" height="5" fill="#000" />
+                        <rect x="55" y="116" width="10" height="5" fill="#000" />
+                        <rect x="75" y="116" width="5" height="5" fill="#000" />
+                        <rect x="170" y="116" width="10" height="5" fill="#000" />
+                        <rect x="190" y="116" width="5" height="5" fill="#000" />
+                        <rect x="210" y="116" width="15" height="5" fill="#000" />
+                        <rect x="235" y="116" width="10" height="5" fill="#000" />
+                        <rect x="255" y="116" width="5" height="5" fill="#000" />
+                        <rect x="12" y="124" width="5" height="5" fill="#000" />
+                        <rect x="30" y="124" width="10" height="5" fill="#000" />
+                        <rect x="50" y="124" width="15" height="5" fill="#000" />
+                        <rect x="165" y="124" width="15" height="5" fill="#000" />
+                        <rect x="185" y="124" width="10" height="5" fill="#000" />
+                        <rect x="205" y="124" width="5" height="5" fill="#000" />
+                        <rect x="225" y="124" width="10" height="5" fill="#000" />
+                        <rect x="245" y="124" width="15" height="5" fill="#000" />
+                        <rect x="267" y="124" width="5" height="5" fill="#000" />
+                        <rect x="14" y="132" width="15" height="5" fill="#000" />
+                        <rect x="40" y="132" width="5" height="5" fill="#000" />
+                        <rect x="55" y="132" width="10" height="5" fill="#000" />
+                        <rect x="75" y="132" width="5" height="5" fill="#000" />
+                        <rect x="165" y="132" width="10" height="5" fill="#000" />
+                        <rect x="185" y="132" width="5" height="5" fill="#000" />
+                        <rect x="200" y="132" width="10" height="5" fill="#000" />
+                        <rect x="220" y="132" width="5" height="5" fill="#000" />
+                        <rect x="240" y="132" width="10" height="5" fill="#000" />
+                        <rect x="260" y="132" width="10" height="5" fill="#000" />
+                        <rect x="12" y="140" width="10" height="5" fill="#000" />
+                        <rect x="30" y="140" width="5" height="5" fill="#000" />
+                        <rect x="48" y="140" width="10" height="5" fill="#000" />
+                        <rect x="68" y="140" width="15" height="5" fill="#000" />
+                        <rect x="170" y="140" width="5" height="5" fill="#000" />
+                        <rect x="185" y="140" width="15" height="5" fill="#000" />
+                        <rect x="210" y="140" width="10" height="5" fill="#000" />
+                        <rect x="230" y="140" width="5" height="5" fill="#000" />
+                        <rect x="250" y="140" width="10" height="5" fill="#000" />
+                        <rect x="14" y="148" width="5" height="5" fill="#000" />
+                        <rect x="27" y="148" width="10" height="5" fill="#000" />
+                        <rect x="50" y="148" width="5" height="5" fill="#000" />
+                        <rect x="65" y="148" width="10" height="5" fill="#000" />
+                        <rect x="165" y="148" width="10" height="5" fill="#000" />
+                        <rect x="185" y="148" width="5" height="5" fill="#000" />
+                        <rect x="200" y="148" width="15" height="5" fill="#000" />
+                        <rect x="225" y="148" width="10" height="5" fill="#000" />
+                        <rect x="245" y="148" width="5" height="5" fill="#000" />
+                        <rect x="260" y="148" width="10" height="5" fill="#000" />
+                        <rect x="12" y="156" width="15" height="5" fill="#000" />
+                        <rect x="35" y="156" width="10" height="5" fill="#000" />
+                        <rect x="55" y="156" width="5" height="5" fill="#000" />
+                        <rect x="70" y="156" width="10" height="5" fill="#000" />
+                        <rect x="170" y="156" width="15" height="5" fill="#000" />
+                        <rect x="195" y="156" width="5" height="5" fill="#000" />
+                        <rect x="215" y="156" width="10" height="5" fill="#000" />
+                        <rect x="235" y="156" width="10" height="5" fill="#000" />
+                        <rect x="255" y="156" width="5" height="5" fill="#000" />
+                        <rect x="14" y="164" width="10" height="5" fill="#000" />
+                        <rect x="30" y="164" width="5" height="5" fill="#000" />
+                        <rect x="48" y="164" width="15" height="5" fill="#000" />
+                        <rect x="73" y="164" width="5" height="5" fill="#000" />
+                        <rect x="165" y="164" width="10" height="5" fill="#000" />
+                        <rect x="185" y="164" width="10" height="5" fill="#000" />
+                        <rect x="205" y="164" width="5" height="5" fill="#000" />
+                        <rect x="220" y="164" width="15" height="5" fill="#000" />
+                        <rect x="245" y="164" width="10" height="5" fill="#000" />
+                        <rect x="12" y="172" width="5" height="5" fill="#000" />
+                        <rect x="27" y="172" width="10" height="5" fill="#000" />
+                        <rect x="50" y="172" width="5" height="5" fill="#000" />
+                        <rect x="65" y="172" width="15" height="5" fill="#000" />
+                        <rect x="165" y="172" width="5" height="5" fill="#000" />
+                        <rect x="180" y="172" width="10" height="5" fill="#000" />
+                        <rect x="200" y="172" width="10" height="5" fill="#000" />
+                        <rect x="225" y="172" width="5" height="5" fill="#000" />
+                        <rect x="240" y="172" width="15" height="5" fill="#000" />
+                        <rect x="265" y="172" width="5" height="5" fill="#000" />
+                        <rect x="14" y="180" width="15" height="5" fill="#000" />
+                        <rect x="40" y="180" width="5" height="5" fill="#000" />
+                        <rect x="55" y="180" width="10" height="5" fill="#000" />
+                        <rect x="75" y="180" width="5" height="5" fill="#000" />
+                        <rect x="165" y="180" width="15" height="5" fill="#000" />
+                        <rect x="190" y="180" width="5" height="5" fill="#000" />
+                        <rect x="210" y="180" width="10" height="5" fill="#000" />
+                        <rect x="230" y="180" width="15" height="5" fill="#000" />
+                        <rect x="255" y="180" width="10" height="5" fill="#000" />
+                        <!-- Bottom rows -->
+                        <rect x="76" y="222" width="10" height="5" fill="#000" />
+                        <rect x="96" y="222" width="5" height="5" fill="#000" />
+                        <rect x="111" y="222" width="15" height="5" fill="#000" />
+                        <rect x="136" y="222" width="10" height="5" fill="#000" />
+                        <rect x="156" y="222" width="5" height="5" fill="#000" />
+                        <rect x="171" y="222" width="10" height="5" fill="#000" />
+                        <rect x="191" y="222" width="5" height="5" fill="#000" />
+                        <rect x="206" y="222" width="10" height="5" fill="#000" />
+                        <rect x="76" y="230" width="5" height="5" fill="#000" />
+                        <rect x="91" y="230" width="10" height="5" fill="#000" />
+                        <rect x="116" y="230" width="5" height="5" fill="#000" />
+                        <rect x="131" y="230" width="10" height="5" fill="#000" />
+                        <rect x="151" y="230" width="15" height="5" fill="#000" />
+                        <rect x="176" y="230" width="10" height="5" fill="#000" />
+                        <rect x="196" y="230" width="5" height="5" fill="#000" />
+                        <rect x="211" y="230" width="5" height="5" fill="#000" />
+                        <rect x="81" y="238" width="10" height="5" fill="#000" />
+                        <rect x="101" y="238" width="5" height="5" fill="#000" />
+                        <rect x="121" y="238" width="10" height="5" fill="#000" />
+                        <rect x="141" y="238" width="5" height="5" fill="#000" />
+                        <rect x="161" y="238" width="10" height="5" fill="#000" />
+                        <rect x="181" y="238" width="5" height="5" fill="#000" />
+                        <rect x="201" y="238" width="10" height="5" fill="#000" />
+                        <rect x="76" y="246" width="15" height="5" fill="#000" />
+                        <rect x="101" y="246" width="10" height="5" fill="#000" />
+                        <rect x="121" y="246" width="5" height="5" fill="#000" />
+                        <rect x="136" y="246" width="10" height="5" fill="#000" />
+                        <rect x="156" y="246" width="15" height="5" fill="#000" />
+                        <rect x="181" y="246" width="5" height="5" fill="#000" />
+                        <rect x="196" y="246" width="10" height="5" fill="#000" />
+                        <rect x="76" y="254" width="5" height="5" fill="#000" />
+                        <rect x="91" y="254" width="10" height="5" fill="#000" />
+                        <rect x="111" y="254" width="15" height="5" fill="#000" />
+                        <rect x="136" y="254" width="5" height="5" fill="#000" />
+                        <rect x="151" y="254" width="10" height="5" fill="#000" />
+                        <rect x="171" y="254" width="5" height="5" fill="#000" />
+                        <rect x="191" y="254" width="15" height="5" fill="#000" />
+                        <rect x="81" y="262" width="10" height="5" fill="#000" />
+                        <rect x="101" y="262" width="5" height="5" fill="#000" />
+                        <rect x="116" y="262" width="10" height="5" fill="#000" />
+                        <rect x="141" y="262" width="15" height="5" fill="#000" />
+                        <rect x="166" y="262" width="10" height="5" fill="#000" />
+                        <rect x="186" y="262" width="5" height="5" fill="#000" />
+                        <rect x="201" y="262" width="10" height="5" fill="#000" />
+                        <rect x="76" y="270" width="15" height="5" fill="#000" />
+                        <rect x="96" y="270" width="10" height="5" fill="#000" />
+                        <rect x="116" y="270" width="5" height="5" fill="#000" />
+                        <rect x="131" y="270" width="10" height="5" fill="#000" />
+                        <rect x="151" y="270" width="5" height="5" fill="#000" />
+                        <rect x="171" y="270" width="15" height="5" fill="#000" />
+                        <rect x="196" y="270" width="5" height="5" fill="#000" />
+                        <rect x="211" y="270" width="5" height="5" fill="#000" />
+                        <!-- Right side data -->
+                        <rect x="222" y="190" width="10" height="5" fill="#000" />
+                        <rect x="242" y="190" width="5" height="5" fill="#000" />
+                        <rect x="257" y="190" width="10" height="5" fill="#000" />
+                        <rect x="225" y="198" width="5" height="5" fill="#000" />
+                        <rect x="240" y="198" width="10" height="5" fill="#000" />
+                        <rect x="260" y="198" width="5" height="5" fill="#000" />
+                        <rect x="222" y="206" width="15" height="5" fill="#000" />
+                        <rect x="247" y="206" width="5" height="5" fill="#000" />
+                        <rect x="262" y="206" width="10" height="5" fill="#000" />
+                        <rect x="225" y="214" width="10" height="5" fill="#000" />
+                        <rect x="245" y="214" width="5" height="5" fill="#000" />
+                        <rect x="260" y="214" width="10" height="5" fill="#000" />
+                        <rect x="222" y="222" width="5" height="5" fill="#000" />
+                        <rect x="240" y="222" width="15" height="5" fill="#000" />
+                        <rect x="265" y="222" width="5" height="5" fill="#000" />
+                        <rect x="225" y="230" width="10" height="5" fill="#000" />
+                        <rect x="245" y="230" width="5" height="5" fill="#000" />
+                        <rect x="262" y="230" width="10" height="5" fill="#000" />
+                        <rect x="222" y="238" width="15" height="5" fill="#000" />
+                        <rect x="247" y="238" width="10" height="5" fill="#000" />
+                        <rect x="265" y="238" width="5" height="5" fill="#000" />
+                        <rect x="228" y="246" width="5" height="5" fill="#000" />
+                        <rect x="243" y="246" width="10" height="5" fill="#000" />
+                        <rect x="263" y="246" width="10" height="5" fill="#000" />
+                        <rect x="222" y="254" width="10" height="5" fill="#000" />
+                        <rect x="242" y="254" width="15" height="5" fill="#000" />
+                        <rect x="267" y="254" width="5" height="5" fill="#000" />
+                        <rect x="225" y="262" width="15" height="5" fill="#000" />
+                        <rect x="250" y="262" width="5" height="5" fill="#000" />
+                        <rect x="265" y="262" width="5" height="5" fill="#000" />
+                        <rect x="222" y="270" width="5" height="5" fill="#000" />
+                        <rect x="237" y="270" width="10" height="5" fill="#000" />
+                        <rect x="257" y="270" width="15" height="5" fill="#000" />
+                        <!-- Center Telegram logo circle with plane -->
+                        <circle cx="145" cy="145" r="30" fill="#3390ec" />
+                        <circle cx="145" cy="145" r="27" fill="#3390ec" stroke="white" stroke-width="2" />
+                        <!-- Paper plane icon -->
+                        <path d="M133 146.5l4.5 4.5 1.5 5.5 3-3.5 4 3.5 12-18-25 8z" fill="white" />
+                        <path d="M133 146.5l12-4 13-4-17.5 11.5-3-1z" fill="rgba(255,255,255,0.8)" />
+                        <path d="M145 142.5l-7.5 7.5 4.5 4.5z" fill="rgba(200,220,255,0.6)" />
+                    </svg>
+                </div>
+            </div>
+
+            <h2 class="qr-title">Telefoningiz bilan skanerlang</h2>
+            <div class="qr-steps">
+                <p>1. Telefoningizda Telegram-ni oching</p>
+                <p>2. <strong>Sozlamalar</strong> &gt; <strong>Qurilmalar</strong> &gt; <strong>Qurilma ulash</strong>
+                    ga o'ting</p>
+                <p>3. Avtorizatsiya uchun ushbu kodni skanerlang</p>
+            </div>
+            <a href="#" class="qr-phone-login" id="phone-login-btn">Вход по номеру телефона</a>
+        </div>
+    </div>
+
+    <!-- Phone Login Screen -->
+    <div id="phone-login-screen" class="phone-login-screen" style="display: none;">
+        <div class="qr-header">
+            <button id="phone-back-btn" class="icon-btn qr-back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="qr-header-spacer"></div>
+            <button class="qr-settings-link">SOZLAMALAR</button>
+        </div>
+        <div class="phone-login-content">
+            <h2 class="phone-login-title">Telefon raqamingiz</h2>
+            <p class="phone-login-desc">Mamlakat kodini tekshiring va telefon raqamingizni kiriting.</p>
+
+            <div class="country-selector">
+                <div class="country-info">
+                    <span class="country-name">Uzbekistan</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+
+            <div class="phone-input-container">
+                <div class="phone-code-input">
+                    <span class="plus">+</span>
+                    <input type="text" value="998" class="code-field">
+                </div>
+                <div class="phone-number-input">
+                    <input type="text" placeholder="-- --- -- --" class="number-field">
+                    <div class="input-line"></div>
+                </div>
+            </div>
+
+            <button id="phone-continue-btn" class="phone-continue-btn">Davom etish</button>
+
+            <a href="#" class="phone-lang-link" id="phone-lang-toggle">Continue in English</a>
+            <a href="#" class="qr-quick-login" id="back-to-qr-btn">Быстрый вход по QR-коду</a>
+        </div>
+    </div>
+
+    <!-- OTP Verification Screen -->
+    <div id="otp-login-screen" class="phone-login-screen" style="display: none;">
+        <div class="qr-header">
+            <button id="otp-back-btn" class="icon-btn qr-back">
+                <i class="fas fa-arrow-left"></i>
+            </button>
+            <div class="qr-header-spacer"></div>
+            <button class="qr-settings-link">НАСТРОЙКИ</button>
+        </div>
+        <div class="phone-login-content" style="align-items: flex-start; text-align: left; padding: 20px 40px;">
+            <h2 class="phone-login-title" style="margin-bottom: 20px; font-weight: 600; font-size: 22px;">+998 <span
+                    id="display-phone-number"></span></h2>
+            <p class="phone-login-desc"
+                style="margin-bottom: 24px; text-align: left; line-height: 1.6; max-width: 340px;">
+                Если Вы используете приложение на других устройствах, код для входа был отправлен через Telegram.
+            </p>
+
+            <div class="otp-boxes-container">
+                <input type="text" class="otp-box-input" maxlength="1" id="otp-1">
+                <input type="text" class="otp-box-input" maxlength="1" id="otp-2">
+                <input type="text" class="otp-box-input" maxlength="1" id="otp-3">
+                <input type="text" class="otp-box-input" maxlength="1" id="otp-4">
+                <input type="text" class="otp-box-input" maxlength="1" id="otp-5">
+            </div>
+
+            <a href="#" class="otp-sms-link">Отправить код в SMS</a>
+
+            <button id="otp-continue-btn" class="phone-continue-btn" style="margin-top: 40px;">Продолжить</button>
+
+            <div style="width: 100%; text-align: center; margin-top: 20px;">
+                <a href="#" class="phone-lang-link" style="margin: 0;">Continue in English</a>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="settings-modal" style="display: none;">
+        <div class="settings-modal-content">
+            <div class="settings-header">
+                <h3>Настройки</h3>
+                <button id="close-settings-btn" class="icon-btn"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-section">
+                    <div class="settings-row" id="language-row" style="cursor: pointer;">
+                        <span>Язык</span>
+                        <span class="settings-value" id="current-language">Русский</span>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-icon-text">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Тип соединения</span>
+                        </div>
+                        <span class="settings-value">по умолчанию (TCP)</span>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-row" id="auto-update-row">
+                        <div>
+                            <span>Обновлять автоматически</span>
+                            <div class="settings-subtext" id="auto-update-subtext">Первая интеграция</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-update-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <!-- Hidden options that appear when auto-update is on -->
+                    <div id="extra-update-options" style="display: none; margin-top: 15px;">
+                        <div class="settings-row" style="margin-bottom: 15px;">
+                            <span>Устанавливать бета-версии</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="settings-row action-row"
+                            style="cursor: pointer; color: var(--primary-color, #3390ec);">
+                            <span>Проверить наличие обновлений</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Показывать иконку в трее
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" checked>
+                        <span class="checkmark"></span>
+                        Показывать иконку на панели задач
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Добавить в меню "Отправить..."
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Системная рамка окна
+                    </label>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-row mb-12">
+                        <span>Масштаб по умолчанию</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="scale-slider-container">
+                        <input type="range" min="100" max="300" value="100" class="scale-slider">
+                        <span class="scale-value">100%</span>
+                    </div>
+
+                    <div class="theme-options">
+                        <div class="theme-box">
+                            <div class="theme-preview classic"></div>
+                            <span>Классика</span>
+                        </div>
+                        <div class="theme-box">
+                            <div class="theme-preview day"></div>
+                            <span>Дневная</span>
+                        </div>
+                        <div class="theme-box active">
+                            <div class="theme-preview color"></div>
+                            <span>Цветная</span>
+                        </div>
+                        <div class="theme-box">
+                            <div class="theme-preview night"></div>
+                            <span>Ночная</span>
+                        </div>
+                    </div>
+
+                    <div class="accent-colors">
+                        <div class="color-circle" style="background: #3390ec;"></div>
+                        <div class="color-circle" style="background: #e17076;"></div>
+                        <div class="color-circle" style="background: #7aab6a;"></div>
+                        <div class="color-circle" style="background: #ee8f5d;"></div>
+                        <div class="color-circle" style="background: #a980c6;"></div>
+                        <div class="color-circle" style="background: #e65660;"></div>
+                        <div class="color-circle" style="background: #6ba5d4;"></div>
+                        <div class="color-circle" style="background: #f1b33f;"></div>
+                        <div class="color-circle custom-color"><i class="fas fa-palette"></i></div>
+                    </div>
+                </div>
+
+                <div class="settings-footer">
+                    <a href="https://telegram.org/faq" target="_blank">Вопросы о Telegram</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Country Selection Modal -->
+        <div id="country-modal" class="country-modal" style="display: none;">
+            <div class="country-modal-content">
+                <h3 class="country-modal-title">Mamlakatni tanlang</h3>
+
+                <div class="country-search-container">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="country-search" placeholder="Qidiruv" autocomplete="off">
+                </div>
+
+                <div class="country-list-container">
+                    <ul id="country-list" class="country-list">
+                        <!-- Country items will be injected here by JS -->
+                    </ul>
+                </div>
+
+                <button id="close-country-modal" class="close-country-btn">Yopish</button>
+            </div>
+        </div>
+
+        <!-- Language Modal -->
+        <div id="language-modal" class="settings-modal" style="display: none; z-index: 9900;">
+            <div class="settings-modal-content"
+                style="max-width: 380px; padding: 0; background: #1c242d; height: 85vh; display: flex; flex-direction: column;">
+                <div class="settings-header" style="padding: 15px 20px; border-bottom: none;">
+                    <h3 style="font-weight: 500;">Язык</h3>
+                </div>
+
+                <div class="language-search-container" style="padding: 0 20px 15px;">
+                    <div class="search-wrap"
+                        style="background: transparent; border-bottom: 2px solid #3390ec; border-radius: 0; padding: 5px 0;">
+                        <i class="fas fa-search" style="color: #708499; margin-right: 15px;"></i>
+                        <input type="text" id="language-search" placeholder="Поиск"
+                            style="background: transparent; border: none; color: #fff; width: 100%; outline: none; font-size: 15px;">
+                    </div>
+                </div>
+
+                <div class="language-list" style="flex: 1; overflow-y: auto; padding: 0 10px;">
+                    <!-- Language Items... populated by JS or static -->
+                    <label class="language-item active">
+                        <div class="radio-btn">
+                            <div class="radio-inner"></div>
+                        </div>
+                        <div class="language-info">
+                            <span class="lang-name">Русский</span>
+                            <span class="lang-sub">Russian</span>
+                        </div>
+                        <input type="radio" name="lang" value="Русский" checked style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">English</span>
+                            <span class="lang-sub">English</span>
+                        </div>
+                        <input type="radio" name="lang" value="English" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Беларуская</span>
+                            <span class="lang-sub">Belarusian</span>
+                        </div>
+                        <input type="radio" name="lang" value="Беларуская" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Català</span>
+                            <span class="lang-sub">Catalan</span>
+                        </div>
+                        <input type="radio" name="lang" value="Català" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Hrvatski</span>
+                            <span class="lang-sub">Croatian</span>
+                        </div>
+                        <input type="radio" name="lang" value="Hrvatski" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Nederlands</span>
+                            <span class="lang-sub">Dutch</span>
+                        </div>
+                        <input type="radio" name="lang" value="Nederlands" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Français</span>
+                            <span class="lang-sub">French</span>
+                        </div>
+                        <input type="radio" name="lang" value="Français" style="display: none;">
+                    </label>
+
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">Deutsch</span>
+                            <span class="lang-sub">German</span>
+                        </div>
+                        <input type="radio" name="lang" value="Deutsch" style="display: none;">
+                    </label>
+                    <label class="language-item">
+                        <div class="radio-btn"></div>
+                        <div class="language-info">
+                            <span class="lang-name">O'zbek</span>
+                            <span class="lang-sub">Uzbek</span>
+                        </div>
+                        <input type="radio" name="lang" value="O'zbek" style="display: none;">
+                    </label>
+                </div>
+
+                <div class="language-footer"
+                    style="padding: 15px 25px; text-align: right; background: #1c242d; border-radius: 0 0 12px 12px;">
+                    <button id="language-ok-btn"
+                        style="background: none; border: none; color: #3390ec; font-size: 15px; font-weight: 500; cursor: pointer; text-transform: uppercase;">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscription Modal -->
+        <div id="subscription-modal" class="modal-overlay" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <div class="modal-icon premium">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h2>Telegram Premium</h2>
+                    <p class="modal-subtitle">Maxsus imkoniyatlardan foydalaning!</p>
+                    <button id="close-modal" class="modal-close"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="premium-features">
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-upload"></i></div>
+                            <div class="feature-text">
+                                <h4>4GB gacha fayl yuklash</h4>
+                                <p>Katta hajmli fayllarni ulashing</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                            <div class="feature-text">
+                                <h4>Tezkor yuklab olish</h4>
+                                <p>Eng tez internet tezligi</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-volume-up"></i></div>
+                            <div class="feature-text">
+                                <h4>Ovozli xabarlar</h4>
+                                <p>Matndan ovozga o'tkazish</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-smile"></i></div>
+                            <div class="feature-text">
+                                <h4>Premium stikerlar</h4>
+                                <p>Eksklyuziv stiker to'plamlari</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                            <div class="feature-text">
+                                <h4>Maxsus mavzular</h4>
+                                <p>Shaxsiy dizayn sozlamalari</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon"><i class="fas fa-ban"></i></div>
+                            <div class="feature-text">
+                                <h4>Reklamasiz</h4>
+                                <p>Reklama ko'rsatilmaydi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pricing-cards">
+                        <div class="pricing-card" data-plan="monthly">
+                            <div class="plan-badge">Oylik</div>
+                            <div class="plan-price">$4.99<span>/oy</span></div>
+                            <p class="plan-desc">Har oyda to'lov</p>
+                        </div>
+                        <div class="pricing-card popular" data-plan="yearly">
+                            <div class="popular-badge">Mashhur</div>
+                            <div class="plan-badge">Yillik</div>
+                            <div class="plan-price">$2.49<span>/oy</span></div>
+                            <p class="plan-desc">Yiliga $29.99 to'lov</p>
+                            <p class="plan-save">50% tejash!</p>
+                        </div>
+                    </div>
+                    <button id="subscribe-btn" class="btn-subscribe">
+                        <i class="fas fa-crown"></i> Obuna bo'lish
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Modal -->
+        <div id="success-modal" class="modal-overlay" style="display: none;">
+            <div class="modal success-modal">
+                <div class="success-animation">
+                    <div class="success-checkmark">
+                        <i class="fas fa-check"></i>
+                    </div>
+                </div>
+                <h2>Tabriklaymiz! 🎉</h2>
+                <p>Siz Premium obunaga muvaffaqiyatli ro'yxatdan o'tdingiz!</p>
+                <button id="success-ok" class="btn-subscribe">Davom etish</button>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="app" class="app-container" style="display: none;">
+            <!-- Sidebar -->
+            <aside class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <button id="menu-btn" class="icon-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="search-container">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="search-input" placeholder="Qidirish..." class="search-input">
+                    </div>
+                </div>
+
+                <!-- Navigation Menu (hidden by default) -->
+                <div id="nav-menu" class="nav-menu" style="display: none;">
+                    <div class="nav-profile">
+                        <div class="nav-avatar">
+                            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=user1" alt="Avatar">
+                        </div>
+                        <div class="nav-info">
+                            <h3>Do'stim</h3>
+                            <p>+998 90 123 45 67</p>
+                        </div>
+                    </div>
+                    <div class="nav-items">
+                        <button class="nav-item"><i class="fas fa-user-friends"></i> Yangi guruh</button>
+                        <button class="nav-item"><i class="fas fa-bullhorn"></i> Yangi kanal</button>
+                        <button class="nav-item"><i class="fas fa-user"></i> Kontaktlar</button>
+                        <button class="nav-item"><i class="fas fa-phone"></i> Qo'ng'iroqlar</button>
+                        <button class="nav-item"><i class="fas fa-bookmark"></i> Saqlangan xabarlar</button>
+                        <button class="nav-item"><i class="fas fa-cog"></i> Sozlamalar</button>
+                        <button class="nav-item" id="dark-mode-toggle">
+                            <i class="fas fa-moon"></i> Tungi rejim
+                        </button>
+                        <button class="nav-item premium-nav" id="premium-btn">
+                            <i class="fas fa-crown"></i> Telegram Premium
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chat List -->
+                <div class="chat-list" id="chat-list">
+                    <!-- Chats will be injected by JS -->
+                </div>
+            </aside>
+
+            <!-- Chat Area -->
+            <main class="chat-area" id="chat-area">
+                <!-- Default state -->
+                <div class="chat-placeholder" id="chat-placeholder">
+                    <div class="placeholder-content">
+                        <div class="placeholder-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <h2>Telegram Web</h2>
+                        <p>Chatni tanlang va suhbatni boshlang</p>
+                        <div class="placeholder-features">
+                            <div class="placeholder-feature">
+                                <i class="fas fa-lock"></i>
+                                <span>End-to-end shifrlash</span>
+                            </div>
+                            <div class="placeholder-feature">
+                                <i class="fas fa-cloud"></i>
+                                <span>Bulutga saqlash</span>
+                            </div>
+                            <div class="placeholder-feature">
+                                <i class="fas fa-bolt"></i>
+                                <span>Tez va ishonchli</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Chat View (hidden by default) -->
+                <div class="chat-view" id="chat-view" style="display: none;">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <button id="back-btn" class="icon-btn back-btn">
+                            <i class="fas fa-arrow-left"></i>
+                        </button>
+                        <div class="chat-user-info" id="chat-user-info">
+                            <div class="chat-avatar">
+                                <img id="chat-avatar-img" src="" alt="avatar">
+                                <span class="online-dot" id="online-dot"></span>
+                            </div>
+                            <div class="chat-details">
+                                <h3 id="chat-name"></h3>
+                                <p id="chat-status"></p>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="icon-btn" title="Qo'ng'iroq"><i class="fas fa-phone"></i></button>
+                            <button class="icon-btn" title="Video qo'ng'iroq"><i class="fas fa-video"></i></button>
+                            <button class="icon-btn" title="Qidirish"><i class="fas fa-search"></i></button>
+                            <button class="icon-btn" title="Ko'proq"><i class="fas fa-ellipsis-v"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Messages Area -->
+                    <div class="messages-area" id="messages-area">
+                        <!-- Messages will be injected by JS -->
+                    </div>
+
+                    <!-- Message Input -->
+                    <div class="message-input-area">
+                        <button class="icon-btn" title="Emoji"><i class="fas fa-smile"></i></button>
+                        <button class="icon-btn" title="Fayl biriktirish"><i class="fas fa-paperclip"></i></button>
+                        <div class="input-wrapper">
+                            <textarea id="message-input" placeholder="Xabar yozing..." rows="1"></textarea>
+                        </div>
+                        <button id="send-btn" class="send-btn" title="Yuborish">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <button id="voice-btn" class="icon-btn voice-btn" title="Ovozli xabar">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <script src="script.js"></script>
+</body>
+
+</html>
+
+
+
+
